@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"/><title>Услуги</title></head>
+<body>
+<h1>Услуги отеля</h1>
+<a th:href="@{/}">← Главная</a>
+<table border="1" cellpadding="6">
+    <thead><tr><th>ID</th><th>Название</th><th>Цена</th><th>Описание</th></tr></thead>
+    <tbody>
+    <tr th:each="sv : ${services}">
+        <td th:text="${sv.serviceId}">1</td>
+        <td th:text="${sv.name}">Breakfast</td>
+        <td th:text="${sv.price}">10.0</td>
+        <td th:text="${sv.description}">Buffet</td>
+    </tr>
+    </tbody>
+</table>
+<p th:if="${#lists.isEmpty(services)}">Список пуст.</p>
+</body>
+</html>

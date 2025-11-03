@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"/><title>Отзывы</title></head>
+<body>
+<h1>Отзывы</h1>
+<a th:href="@{/}">← Главная</a>
+<table border="1" cellpadding="6">
+    <thead><tr><th>ID</th><th>Гость (ID)</th><th>Рейтинг</th><th>Комментарий</th><th>Дата</th></tr></thead>
+    <tbody>
+    <tr th:each="r : ${reviews}">
+        <td th:text="${r.reviewId}">1</td>
+        <td th:text="${r.guestId}">2</td>
+        <td th:text="${r.rating}">5</td>
+        <td th:text="${r.comment}">Great!</td>
+        <td th:text="${r.createdAt}">2025-11-03T21:00</td>
+    </tr>
+    </tbody>
+</table>
+<p th:if="${#lists.isEmpty(reviews)}">Список пуст.</p>
+</body>
+</html>

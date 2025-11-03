@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"/><title>Типы номеров</title></head>
+<body>
+<h1>Типы номеров</h1>
+<a th:href="@{/}">← Главная</a>
+<table border="1" cellpadding="6">
+    <thead>
+    <tr><th>ID</th><th>Название</th><th>Описание</th><th>Цена/ночь</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="rt : ${roomTypes}">
+        <td th:text="${rt.roomTypeId}">1</td>
+        <td th:text="${rt.name}">Single</td>
+        <td th:text="${rt.description}">desc</td>
+        <td th:text="${rt.pricePerNight}">50.0</td>
+    </tr>
+    </tbody>
+</table>
+<p th:if="${#lists.isEmpty(roomTypes)}">Список пуст.</p>
+</body>
+</html>

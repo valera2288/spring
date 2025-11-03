@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Главная — Hotel Admin</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+<header>
+    <h1>Hotel Management — Главная</h1>
+    <nav>
+        <a th:href="@{/templates/room_types}">Типы номеров</a> |
+        <a th:href="@{/rooms}">Номера</a> |
+        <a th:href="@{/guests}">Гости</a> |
+        <a th:href="@{/reservations}">Бронирования</a> |
+        <a th:href="@{/payments}">Платежи</a> |
+        <a th:href="@{/staff}">Персонал</a> |
+        <a th:href="@{/services}">Услуги</a> |
+        <a th:href="@{/reviews}">Отзывы</a> |
+        <a th:href="@{/establishments}">Заведения</a>
+    </nav>
+</header>
+
+<main>
+    <section>
+        <p>Добро пожаловать! Выберите раздел из меню.</p>
+    </section>
+</main>
+
+<footer>
+    <small>Отель "Лагуна"</small>
+</footer>
+</body>
+</html>

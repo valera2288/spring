@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"/><title>Бронирования</title></head>
+<body>
+<h1>Бронирования</h1>
+<a th:href="@{/}">← Главная</a>
+<table border="1" cellpadding="6">
+    <thead><tr><th>ID</th><th>Гость (ID)</th><th>Номер (ID)</th><th>С</th><th>По</th><th>Статус</th></tr></thead>
+    <tbody>
+    <tr th:each="res : ${reservations}">
+        <td th:text="${res.reservationId}">1</td>
+        <td th:text="${res.guestId}">2</td>
+        <td th:text="${res.roomId}">101</td>
+        <td th:text="${res.fromDate}">2025-11-10</td>
+        <td th:text="${res.toDate}">2025-11-12</td>
+        <td th:text="${res.status}">BOOKED</td>
+    </tr>
+    </tbody>
+</table>
+<p th:if="${#lists.isEmpty(reservations)}">Список пуст.</p>
+</body>
+</html>
