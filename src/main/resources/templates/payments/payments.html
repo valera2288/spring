@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Платежи - Отель</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #28a745; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        h1, h2 { margin: 0; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        .back-link:hover { background: #5a6268; }
+        .section { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { background: #28a745; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #dee2e6; }
+        tr:hover { background: #f8f9fa; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .btn-delete { background: #dc3545; }
+        .btn-delete:hover { background: #c82333; }
+        .search-form { display: flex; gap: 10px; margin-bottom: 20px; }
+        .empty { text-align: center; padding: 40px; color: #6c757d; }
+        .actions { display: flex; gap: 5px; }
+        .amount { font-weight: bold; color: #28a745; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>💰 Управление платежами</h1>
+</div>
+
+<a th:href="@{/}" class="back-link">← На главную</a>
+
+<!-- Форма поиска -->
+<div class="section">
+    <h2>🔍 Поиск платежей</h2>
+    <form th:action="@{/payments/search}" method="get" class="search-form">
+        <input type="number" name="reservationId" placeholder="ID бронирования" required min="1">
+        <button type="submit">Найти платежи</button>
+    </form>
+</div>
+
+<!-- Форма добавления платежа -->
+<div class="section">
+    <h2>➕ Добавить платеж</h2>
+    <form th:action="@{/payments/add}" method="post">
+        <div class="form-group">
+            <label>ID бронирования:</label>
+            <input type="number" name="reservationId" required min="1">
+        </div>
+        <div class="form-group">
+            <label>Статус платежа:</label>
+            <select name="paymentStatusId" required>
+                <option value="1">Ожидание</option>
+                <option value="2">Оплачено</option>
+                <option value="3">Отменено</option>
+                <option value="4">Возврат</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Сумма:</label>
+            <input type="number" name="amount" step="0.01" required min="0">
+        </div>
+        <div class="form-group">
+            <label>Метод оплаты:</label>
+            <select name="paymentMethodId" required>
+                <option value="1">💳 Карта</option>
+                <option value="2">💵 Наличные</option>
+                <option value="3">🏦 Банковский перевод</option>
+                <option value="4">📱 Электронный кошелек</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Дата платежа:</label>
+            <input type="date" name="paymentDate" required>
+        </div>
+        <button type="submit">Добавить платеж</button>
+    </form>
+</div>
+
+<!-- Список платежей -->
+<div class="section">
+    <h2>📋 Список платежей</h2>
+    <div th:if="${not #lists.isEmpty(payments)}">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Бронь ID</th>
+                <th>Статус</th>
+                <th>Сумма</th>
+                <th>Метод</th>
+                <th>Дата</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${payments}">
+                <td th:text="${p.paymentId}">1</td>
+                <td th:text="${p.reservationId}">100</td>
+                <td>
+                            <span th:switch="${p.paymentStatusId}">
+                                <span th:case="1">⏳ Ожидание</span>
+                                <span th:case="2">✅ Оплачено</span>
+                                <span th:case="3">❌ Отменено</span>
+                                <span th:case="4">↩️ Возврат</span>
+                                <span th:case="*">❓ Неизвестно</span>
+                            </span>
+                </td>
+                <td class="amount" th:text="'₽' + ${#numbers.formatDecimal(p.amount, 1, 2)}">₽1000.00</td>
+                <td>
+                            <span th:switch="${p.paymentMethodId}">
+                                <span th:case="1">💳 Карта</span>
+                                <span th:case="2">💵 Наличные</span>
+                                <span th:case="3">🏦 Перевод</span>
+                                <span th:case="4">📱 Электронный</span>
+                                <span th:case="*">❓ Неизвестно</span>
+                            </span>
+                </td>
+                <td th:text="${#temporals.format(p.paymentDate, 'dd.MM.yyyy')}">01.01.2024</td>
+                <td class="actions">
+                    <!-- Кнопка просмотра деталей -->
+                    <form th:action="@{/payments/findById}" method="get" style="display: inline;">
+                        <input type="hidden" name="id" th:value="${p.paymentId}">
+                        <button type="submit" style="background: #17a2b8; margin-right: 5px;">👁️ Детали</button>
+                    </form>
+
+                    <form th:action="@{/payments/delete}" method="post" style="display: inline;">
+                        <input type="hidden" name="paymentId" th:value="${p.paymentId}">
+                        <button type="submit" class="btn-delete">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="empty" th:if="${#lists.isEmpty(payments)}">
+        <p>Список платежей пуст</p>
+    </div>
+</div>
+</body>
+</html>

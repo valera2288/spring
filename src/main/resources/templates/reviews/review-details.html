@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Детали отзыва</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #9c27b0; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        .details { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .detail-item { margin-bottom: 15px; padding: 10px; border-left: 4px solid #9c27b0; background: #f8f9fa; }
+        .label { font-weight: bold; color: #495057; }
+        .value { color: #6c757d; }
+        .not-found { text-align: center; padding: 40px; background: white; border-radius: 8px; color: #6c757d; }
+        .rating { color: #ffc107; font-size: 1.2em; font-weight: bold; }
+        .comment-box { background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 8px; padding: 15px; margin: 10px 0; }
+        .stars { color: #ffc107; font-size: 1.5em; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>⭐ Детали отзыва</h1>
+</div>
+
+<a th:href="@{/reviews}" class="back-link">← Назад к отзывам</a>
+
+<div th:if="${review != null}" class="details">
+    <div class="detail-item">
+        <span class="label">ID отзыва:</span>
+        <span class="value" th:text="${review.reviewId}">1</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">ID гостя:</span>
+        <span class="value" th:text="${review.guestId}">100</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Рейтинг:</span>
+        <span class="value rating">
+                <span th:switch="${review.rating}">
+                    <span th:case="5" class="stars">⭐⭐⭐⭐⭐ (5/5)</span>
+                    <span th:case="4" class="stars">⭐⭐⭐⭐ (4/5)</span>
+                    <span th:case="3" class="stars">⭐⭐⭐ (3/5)</span>
+                    <span th:case="2" class="stars">⭐⭐ (2/5)</span>
+                    <span th:case="1" class="stars">⭐ (1/5)</span>
+                    <span th:case="*" th:text="${review.rating} + '/5'"></span>
+                </span>
+            </span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Комментарий:</span>
+        <div class="comment-box" th:text="${review.comment}">Отличный отель, прекрасный сервис!</div>
+    </div>
+    <div class="detail-item">
+        <span class="label">Дата создания:</span>
+        <span class="value" th:text="${#temporals.format(review.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2024 14:30</span>
+    </div>
+</div>
+
+<div th:if="${review == null}" class="not-found">
+    <p>Отзыв не найден</p>
+</div>
+</body>
+</html>

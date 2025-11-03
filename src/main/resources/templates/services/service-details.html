@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Детали услуги</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #4a6fa5; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        .details { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .detail-item { margin-bottom: 15px; }
+        .label { font-weight: bold; color: #495057; }
+        .value { color: #6c757d; }
+        .price { color: #28a745; font-weight: bold; }
+        .description { background: #f8f9fa; padding: 15px; border-radius: 4px; border-left: 4px solid #4a6fa5; }
+        .not-found { text-align: center; padding: 40px; background: white; border-radius: 8px; color: #6c757d; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>🛎️ Детали услуги</h1>
+</div>
+
+<a th:href="@{/services}" class="back-link">← Назад к услугам</a>
+
+<div th:if="${service != null}" class="details">
+    <div class="detail-item">
+        <span class="label">ID:</span>
+        <span class="value" th:text="${service.serviceId}">1</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Название услуги:</span>
+        <span class="value" th:text="${service.name}">Завтрак</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Цена:</span>
+        <span class="value price" th:text="${#numbers.formatDecimal(service.price, 1, 2)} + ' руб.'">500 руб.</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Описание:</span>
+        <div class="value description" th:text="${service.description} ?: 'Описание отсутствует'">
+            Континентальный завтрак
+        </div>
+    </div>
+</div>
+
+<div th:if="${service == null}" class="not-found">
+    <p>Услуга не найдена</p>
+</div>
+</body>
+</html>

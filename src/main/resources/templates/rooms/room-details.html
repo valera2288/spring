@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Детали номера</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #4a6fa5; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        .details { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .detail-item { margin-bottom: 15px; }
+        .label { font-weight: bold; color: #495057; }
+        .value { color: #6c757d; }
+        .not-found { text-align: center; padding: 40px; background: white; border-radius: 8px; color: #6c757d; }
+        .available-true { color: #28a745; font-weight: bold; }
+        .available-false { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>🏠 Детали номера</h1>
+</div>
+
+<a th:href="@{/rooms}" class="back-link">← Назад к номерам</a>
+
+<div th:if="${room != null}" class="details">
+    <div class="detail-item">
+        <span class="label">ID:</span>
+        <span class="value" th:text="${room.roomId}">1</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Номер комнаты:</span>
+        <span class="value" th:text="${room.number}">101</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Этаж:</span>
+        <span class="value" th:text="${room.floor}">1</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Тип номера:</span>  <!-- Изменено -->
+        <span class="value" th:text="${room.roomType}">Стандарт</span>  <!-- Изменено -->
+    </div>
+    <div class="detail-item">
+        <span class="label">Доступность:</span>
+        <span class="value" th:class="${room.available} ? 'available-true' : 'available-false'"
+              th:text="${room.available} ? 'Доступен' : 'Занят'">
+            Доступен
+        </span>
+    </div>
+</div>
+
+<div th:if="${room == null}" class="not-found">
+    <p>Номер не найден</p>
+</div>
+</body>
+</html>

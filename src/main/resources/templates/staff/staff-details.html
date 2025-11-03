@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Детали сотрудника</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #4a6fa5; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        .details { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .detail-item { margin-bottom: 15px; }
+        .label { font-weight: bold; color: #495057; }
+        .value { color: #6c757d; }
+        .not-found { text-align: center; padding: 40px; background: white; border-radius: 8px; color: #6c757d; }
+        .role-badge {
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .role-admin { background: #dc3545; color: white; }
+        .role-manager { background: #fd7e14; color: white; }
+        .role-reception { background: #20c997; color: white; }
+        .role-housekeeping { background: #6f42c1; color: white; }
+        .role-other { background: #6c757d; color: white; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>👥 Детали сотрудника</h1>
+</div>
+
+<a th:href="@{/staff}" class="back-link">← Назад к персоналу</a>
+
+<div th:if="${staffMember != null}" class="details">
+    <div class="detail-item">
+        <span class="label">ID:</span>
+        <span class="value" th:text="${staffMember.staffId}">1</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Имя:</span>
+        <span class="value" th:text="${staffMember.firstName}">Иван</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Фамилия:</span>
+        <span class="value" th:text="${staffMember.lastName}">Иванов</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Должность:</span>
+        <span th:if="${staffMember.role == 'Администратор'}" class="value role-badge role-admin" th:text="${staffMember.role}"></span>
+        <span th:if="${staffMember.role == 'Менеджер'}" class="value role-badge role-manager" th:text="${staffMember.role}"></span>
+        <span th:if="${staffMember.role == 'Ресепшен'}" class="value role-badge role-reception" th:text="${staffMember.role}"></span>
+        <span th:if="${staffMember.role == 'Горничная'}" class="value role-badge role-housekeeping" th:text="${staffMember.role}"></span>
+        <span th:if="${staffMember.role != 'Администратор' and staffMember.role != 'Менеджер' and staffMember.role != 'Ресепшен' and staffMember.role != 'Горничная'}"
+              class="value role-badge role-other" th:text="${staffMember.role}"></span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Email:</span>
+        <span class="value" th:text="${staffMember.email}">ivan@example.com</span>
+    </div>
+</div>
+
+<div th:if="${staffMember == null}" class="not-found">
+    <p>Сотрудник не найден</p>
+</div>
+</body>
+</html>

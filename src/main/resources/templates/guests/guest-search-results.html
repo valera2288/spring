@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Результаты поиска - Гости</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #4a6fa5; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        table { width: 100%; background: white; border-collapse: collapse; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th { background: #4a6fa5; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #dee2e6; }
+        .empty { text-align: center; padding: 40px; background: white; border-radius: 8px; color: #6c757d; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>🔍 Результаты поиска</h1>
+    <p>По запросу: <span th:text="${lastName}">Фамилия</span></p>
+</div>
+
+<a th:href="@{/guests}" class="back-link">← Назад к гостям</a>
+
+<div th:if="${not #lists.isEmpty(guests)}">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Имя</th>
+            <th>Фамилия</th>
+            <th>Email</th>
+            <th>Телефон</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="g : ${guests}">
+            <td th:text="${g.guestId}">1</td>
+            <td th:text="${g.firstName}">Иван</td>
+            <td th:text="${g.lastName}">Иванов</td>
+            <td th:text="${g.email}">ivan@example.com</td>
+            <td th:text="${g.phone}">+7...</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="empty" th:if="${#lists.isEmpty(guests)}">
+    <p>Гости с фамилией "<span th:text="${lastName}"></span>" не найдены</p>
+</div>
+</body>
+</html>

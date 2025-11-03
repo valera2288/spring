@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Детали типа номера</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #00bcd4; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        .details { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .detail-item { margin-bottom: 15px; padding: 10px; border-left: 4px solid #00bcd4; background: #f8f9fa; }
+        .label { font-weight: bold; color: #495057; }
+        .value { color: #6c757d; }
+        .not-found { text-align: center; padding: 40px; background: white; border-radius: 8px; color: #6c757d; }
+        .price { color: #28a745; font-weight: bold; font-size: 1.2em; }
+        .description-box { background: #e3f2fd; border: 1px solid #bbdefb; border-radius: 8px; padding: 15px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>🏨 Детали типа номера</h1>
+</div>
+
+<a th:href="@{/room_types}" class="back-link">← Назад к типам номеров</a>
+
+<div th:if="${roomType != null}" class="details">
+    <div class="detail-item">
+        <span class="label">ID типа номера:</span>
+        <span class="value" th:text="${roomType.roomTypeId}">1</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Название:</span>
+        <span class="value" th:text="${roomType.name}">Стандартный</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Описание:</span>
+        <div class="description-box" th:text="${roomType.description}">Комфортабельный номер с всеми удобствами</div>
+    </div>
+    <div class="detail-item">
+        <span class="label">Цена за ночь:</span>
+        <span class="value price" th:text="'₽' + ${#numbers.formatDecimal(roomType.pricePerNight, 1, 2)}">₽2500.00</span>
+    </div>
+</div>
+
+<div th:if="${roomType == null}" class="not-found">
+    <p>Тип номера не найден</p>
+</div>
+</body>
+</html>

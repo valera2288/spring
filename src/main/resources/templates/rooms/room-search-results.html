@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Результаты поиска - Номера</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #4a6fa5; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        table { width: 100%; background: white; border-collapse: collapse; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th { background: #4a6fa5; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #dee2e6; }
+        .empty { text-align: center; padding: 40px; background: white; border-radius: 8px; color: #6c757d; }
+        .available-true { color: #28a745; font-weight: bold; }
+        .available-false { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>🔍 Результаты поиска</h1>
+    <p>По запросу: <span th:text="${number}">Номер</span></p>
+</div>
+
+<a th:href="@{/rooms}" class="back-link">← Назад к номерам</a>
+
+<div th:if="${not #lists.isEmpty(rooms)}">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Номер</th>
+            <th>Этаж</th>
+            <th>Тип номера</th>
+            <th>Доступность</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${rooms}">
+            <td th:text="${r.roomId}">1</td>
+            <td th:text="${r.number}">101</td>
+            <td th:text="${r.floor}">1</td>
+            <td th:text="${r.roomType}">Стандарт</td>
+            <td>
+                <span th:class="${r.available} ? 'available-true' : 'available-false'"
+                      th:text="${r.available} ? 'Доступен' : 'Занят'">
+                    Доступен
+                </span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="empty" th:if="${#lists.isEmpty(rooms)}">
+    <p>Номера с номером "<span th:text="${number}"></span>" не найдены</p>
+</div>
+</body>
+</html>

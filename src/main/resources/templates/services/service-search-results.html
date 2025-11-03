@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Результаты поиска - Услуги</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #4a6fa5; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        table { width: 100%; background: white; border-collapse: collapse; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th { background: #4a6fa5; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #dee2e6; }
+        .empty { text-align: center; padding: 40px; background: white; border-radius: 8px; color: #6c757d; }
+        .price { color: #28a745; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>🔍 Результаты поиска</h1>
+    <p>По запросу: <span th:text="${name}">Название</span></p>
+</div>
+
+<a th:href="@{/services}" class="back-link">← Назад к услугам</a>
+
+<div th:if="${not #lists.isEmpty(services)}">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Цена</th>
+            <th>Описание</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="s : ${services}">
+            <td th:text="${s.serviceId}">1</td>
+            <td th:text="${s.name}">Завтрак</td>
+            <td class="price" th:text="${#numbers.formatDecimal(s.price, 1, 2)} + ' руб.'">500 руб.</td>
+            <td th:text="${s.description}">Континентальный завтрак</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="empty" th:if="${#lists.isEmpty(services)}">
+    <p>Услуги с названием "<span th:text="${name}"></span>" не найдены</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Бронирования - Отель</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #ff6b35; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        h1, h2 { margin: 0; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        .back-link:hover { background: #5a6268; }
+        .section { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { background: #ff6b35; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #dee2e6; }
+        tr:hover { background: #f8f9fa; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .btn-delete { background: #dc3545; }
+        .btn-delete:hover { background: #c82333; }
+        .search-form { display: flex; gap: 10px; margin-bottom: 20px; }
+        .empty { text-align: center; padding: 40px; color: #6c757d; }
+        .actions { display: flex; gap: 5px; }
+        .status-active { color: #28a745; font-weight: bold; }
+        .status-cancelled { color: #dc3545; font-weight: bold; }
+        .status-completed { color: #6c757d; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>📅 Управление бронированиями</h1>
+</div>
+
+<a th:href="@{/}" class="back-link">← На главную</a>
+
+<!-- Форма поиска -->
+<div class="section">
+    <h2>🔍 Поиск бронирований</h2>
+    <form th:action="@{/reservations/search}" method="get" class="search-form">
+        <input type="number" name="guestId" placeholder="ID гостя" required min="1">
+        <button type="submit">Найти бронирования</button>
+    </form>
+</div>
+
+<!-- Форма добавления бронирования -->
+<div class="section">
+    <h2>➕ Добавить бронирование</h2>
+    <form th:action="@{/reservations/add}" method="post">
+        <div class="form-group">
+            <label>ID гостя:</label>
+            <input type="number" name="guestId" required min="1">
+        </div>
+        <div class="form-group">
+            <label>ID номера:</label>
+            <input type="number" name="roomId" required min="1">
+        </div>
+        <div class="form-group">
+            <label>Дата заезда:</label>
+            <input type="date" name="fromDate" required>
+        </div>
+        <div class="form-group">
+            <label>Дата выезда:</label>
+            <input type="date" name="toDate" required>
+        </div>
+        <div class="form-group">
+            <label>Статус:</label>
+            <select name="status">
+                <option value="BOOKED">📅 Забронировано</option>
+                <option value="CHECKED_IN">🏨 Заселен</option>
+                <option value="CHECKED_OUT">✅ Выселен</option>
+                <option value="CANCELLED">❌ Отменено</option>
+            </select>
+        </div>
+        <button type="submit">Добавить бронирование</button>
+    </form>
+</div>
+
+<!-- Список бронирований -->
+<div class="section">
+    <h2>📋 Список бронирований</h2>
+    <div th:if="${not #lists.isEmpty(reservations)}">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Гость ID</th>
+                <th>Номер ID</th>
+                <th>Заезд</th>
+                <th>Выезд</th>
+                <th>Статус</th>
+                <th>Детали</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${reservations}">
+                <td th:text="${r.reservationId}">1</td>
+                <td th:text="${r.guestId}">100</td>
+                <td th:text="${r.roomId}">101</td>
+                <td th:text="${#temporals.format(r.fromDate, 'dd.MM.yyyy')}">01.01.2024</td>
+                <td th:text="${#temporals.format(r.toDate, 'dd.MM.yyyy')}">05.01.2024</td>
+                <td>
+                            <span th:switch="${r.status}">
+                                <span th:case="BOOKED" class="status-active">📅 Забронировано</span>
+                                <span th:case="CHECKED_IN" class="status-active">🏨 Заселен</span>
+                                <span th:case="CHECKED_OUT" class="status-completed">✅ Выселен</span>
+                                <span th:case="CANCELLED" class="status-cancelled">❌ Отменено</span>
+                                <span th:case="*" th:text="${r.status}">Статус</span>
+                            </span>
+                </td>
+                <td>
+                    <form th:action="@{/reservations/findById}" method="get">
+                        <input type="hidden" name="id" th:value="${r.reservationId}">
+                        <button type="submit" style="background: #17a2b8; color: white; padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer;">
+                            👁️ Детали
+                        </button>
+                    </form>
+                </td>
+                <td>
+                    <form th:action="@{/reservations/delete}" method="post">
+                        <input type="hidden" name="reservationId" th:value="${r.reservationId}">
+                        <button type="submit" class="btn-delete">🗑️ Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="empty" th:if="${#lists.isEmpty(reservations)}">
+        <p>Список бронирований пуст</p>
+    </div>
+</div>
+</body>
+</html>

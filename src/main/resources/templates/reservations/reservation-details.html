@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Детали бронирования</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #ff6b35; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        .details { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .detail-item { margin-bottom: 15px; padding: 10px; border-left: 4px solid #ff6b35; background: #f8f9fa; }
+        .label { font-weight: bold; color: #495057; }
+        .value { color: #6c757d; }
+        .not-found { text-align: center; padding: 40px; background: white; border-radius: 8px; color: #6c757d; }
+        .status-active { color: #28a745; font-weight: bold; }
+        .status-cancelled { color: #dc3545; font-weight: bold; }
+        .status-completed { color: #6c757d; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>📅 Детали бронирования</h1>
+</div>
+
+<a th:href="@{/reservations}" class="back-link">← Назад к бронированиям</a>
+
+<div th:if="${reservation != null}" class="details">
+    <div class="detail-item">
+        <span class="label">ID бронирования:</span>
+        <span class="value" th:text="${reservation.reservationId}">1</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">ID гостя:</span>
+        <span class="value" th:text="${reservation.guestId}">100</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">ID номера:</span>
+        <span class="value" th:text="${reservation.roomId}">101</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Дата заезда:</span>
+        <span class="value" th:text="${#temporals.format(reservation.fromDate, 'dd.MM.yyyy')}">01.01.2024</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Дата выезда:</span>
+        <span class="value" th:text="${#temporals.format(reservation.toDate, 'dd.MM.yyyy')}">05.01.2024</span>
+    </div>
+    <div class="detail-item">
+        <span class="label">Статус:</span>
+        <span class="value">
+                <span th:switch="${reservation.status}">
+                    <span th:case="BOOKED" class="status-active">📅 Забронировано</span>
+                    <span th:case="CHECKED_IN" class="status-active">🏨 Заселен</span>
+                    <span th:case="CHECKED_OUT" class="status-completed">✅ Выселен</span>
+                    <span th:case="CANCELLED" class="status-cancelled">❌ Отменено</span>
+                    <span th:case="*" th:text="${reservation.status}">Статус</span>
+                </span>
+            </span>
+    </div>
+</div>
+
+<div th:if="${reservation == null}" class="not-found">
+    <p>Бронирование не найдено</p>
+</div>
+</body>
+</html>

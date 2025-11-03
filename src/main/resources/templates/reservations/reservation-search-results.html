@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Результаты поиска - Бронирования</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #ff6b35; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        table { width: 100%; background: white; border-collapse: collapse; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th { background: #ff6b35; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #dee2e6; }
+        .empty { text-align: center; padding: 40px; background: white; border-radius: 8px; color: #6c757d; }
+        .status-active { color: #28a745; font-weight: bold; }
+        .status-cancelled { color: #dc3545; font-weight: bold; }
+        .status-completed { color: #6c757d; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>🔍 Результаты поиска бронирований</h1>
+    <p>По гостю ID: <span th:text="${guestId}">100</span></p>
+</div>
+
+<a th:href="@{/reservations}" class="back-link">← Назад к бронированиям</a>
+
+<div th:if="${not #lists.isEmpty(reservations)}">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Номер ID</th>
+            <th>Заезд</th>
+            <th>Выезд</th>
+            <th>Статус</th>
+            <th>Детали</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${reservations}">
+            <td th:text="${r.reservationId}">1</td>
+            <td th:text="${r.roomId}">101</td>
+            <td th:text="${#temporals.format(r.fromDate, 'dd.MM.yyyy')}">01.01.2024</td>
+            <td th:text="${#temporals.format(r.toDate, 'dd.MM.yyyy')}">05.01.2024</td>
+            <td>
+                        <span th:switch="${r.status}">
+                            <span th:case="BOOKED" class="status-active">📅 Забронировано</span>
+                            <span th:case="CHECKED_IN" class="status-active">🏨 Заселен</span>
+                            <span th:case="CHECKED_OUT" class="status-completed">✅ Выселен</span>
+                            <span th:case="CANCELLED" class="status-cancelled">❌ Отменено</span>
+                        </span>
+            </td>
+            <td>
+                <form th:action="@{/reservations/findById}" method="get">
+                    <input type="hidden" name="id" th:value="${r.reservationId}">
+                    <button type="submit" style="background: #17a2b8; color: white; padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer;">
+                        👁️ Детали
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="empty" th:if="${#lists.isEmpty(reservations)}">
+    <p>Бронирования для гостя ID <span th:text="${guestId}"></span> не найдены</p>
+</div>
+</body>
+</html>

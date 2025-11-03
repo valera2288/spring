@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Результаты поиска - Типы номеров</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #00bcd4; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        table { width: 100%; background: white; border-collapse: collapse; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th { background: #00bcd4; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #dee2e6; }
+        .empty { text-align: center; padding: 40px; background: white; border-radius: 8px; color: #6c757d; }
+        .price { color: #28a745; font-weight: bold; }
+        .description { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>🔍 Результаты поиска типов номеров</h1>
+    <p>По запросу: "<span th:text="${name}">Стандартный</span>"</p>
+</div>
+
+<a th:href="@{/room_types}" class="back-link">← Назад к типам номеров</a>
+
+<div th:if="${not #lists.isEmpty(roomTypes)}">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Описание</th>
+            <th>Цена/ночь</th>
+            <th>Детали</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="rt : ${roomTypes}">
+            <td th:text="${rt.roomTypeId}">1</td>
+            <td th:text="${rt.name}">Стандартный</td>
+            <td class="description" th:text="${rt.description}">Комфортабельный номер с всеми удобствами</td>
+            <td class="price" th:text="'₽' + ${#numbers.formatDecimal(rt.pricePerNight, 1, 2)}">₽2500.00</td>
+            <td>
+                <form th:action="@{/room_types/findById}" method="get">
+                    <input type="hidden" name="id" th:value="${rt.roomTypeId}">
+                    <button type="submit" style="background: #17a2b8; color: white; padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer;">
+                        👁️ Детали
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="empty" th:if="${#lists.isEmpty(roomTypes)}">
+    <p>Типы номеров по запросу "<span th:text="${name}"></span>" не найдены</p>
+</div>
+</body>
+</html>

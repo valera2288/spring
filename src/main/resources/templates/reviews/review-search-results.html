@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Результаты поиска - Отзывы</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #9c27b0; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        table { width: 100%; background: white; border-collapse: collapse; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th { background: #9c27b0; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #dee2e6; }
+        .empty { text-align: center; padding: 40px; background: white; border-radius: 8px; color: #6c757d; }
+        .rating { color: #ffc107; font-weight: bold; }
+        .stars { color: #ffc107; }
+        .comment { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>🔍 Результаты поиска отзывов</h1>
+    <p>По гостю ID: <span th:text="${guestId}">100</span></p>
+</div>
+
+<a th:href="@{/reviews}" class="back-link">← Назад к отзывам</a>
+
+<div th:if="${not #lists.isEmpty(reviews)}">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Рейтинг</th>
+            <th>Комментарий</th>
+            <th>Дата</th>
+            <th>Детали</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${reviews}">
+            <td th:text="${r.reviewId}">1</td>
+            <td class="rating">
+                        <span th:switch="${r.rating}">
+                            <span th:case="5" class="stars">⭐⭐⭐⭐⭐</span>
+                            <span th:case="4" class="stars">⭐⭐⭐⭐</span>
+                            <span th:case="3" class="stars">⭐⭐⭐</span>
+                            <span th:case="2" class="stars">⭐⭐</span>
+                            <span th:case="1" class="stars">⭐</span>
+                        </span>
+            </td>
+            <td class="comment" th:text="${r.comment}">Отличный отель!</td>
+            <td th:text="${#temporals.format(r.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2024 14:30</td>
+            <td>
+                <form th:action="@{/reviews/findById}" method="get">
+                    <input type="hidden" name="id" th:value="${r.reviewId}">
+                    <button type="submit" style="background: #17a2b8; color: white; padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer;">
+                        👁️ Детали
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="empty" th:if="${#lists.isEmpty(reviews)}">
+    <p>Отзывы от гостя ID <span th:text="${guestId}"></span> не найдены</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Результаты поиска - Платежи</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #28a745; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        table { width: 100%; background: white; border-collapse: collapse; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th { background: #28a745; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #dee2e6; }
+        .empty { text-align: center; padding: 40px; background: white; border-radius: 8px; color: #6c757d; }
+        .amount { font-weight: bold; color: #28a745; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>🔍 Результаты поиска платежей</h1>
+    <p>По бронированию ID: <span th:text="${reservationId}">100</span></p>
+</div>
+
+<a th:href="@{/payments}" class="back-link">← Назад к платежам</a>
+
+<div th:if="${not #lists.isEmpty(payments)}">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Статус</th>
+            <th>Сумма</th>
+            <th>Метод</th>
+            <th>Дата</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${payments}">
+            <td th:text="${p.paymentId}">1</td>
+            <td>
+                        <span th:switch="${p.paymentStatusId}">
+                            <span th:case="1">⏳ Ожидание</span>
+                            <span th:case="2">✅ Оплачено</span>
+                            <span th:case="3">❌ Отменено</span>
+                            <span th:case="4">↩️ Возврат</span>
+                        </span>
+            </td>
+            <td class="amount" th:text="'₽' + ${#numbers.formatDecimal(p.amount, 1, 2)}">₽1000.00</td>
+            <td>
+                        <span th:switch="${p.paymentMethodId}">
+                            <span th:case="1">💳 Карта</span>
+                            <span th:case="2">💵 Наличные</span>
+                            <span th:case="3">🏦 Перевод</span>
+                            <span th:case="4">📱 Электронный</span>
+                        </span>
+            </td>
+            <td th:text="${#temporals.format(p.paymentDate, 'dd.MM.yyyy')}">01.01.2024</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="empty" th:if="${#lists.isEmpty(payments)}">
+    <p>Платежи по бронированию ID <span th:text="${reservationId}"></span> не найдены</p>
+</div>
+</body>
+</html>

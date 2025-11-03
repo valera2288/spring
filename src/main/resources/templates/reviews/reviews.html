@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Отзывы - Отель</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .header { background: #9c27b0; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        h1, h2 { margin: 0; }
+        .back-link { display: inline-block; background: #6c757d; color: white; padding: 8px 16px;
+            text-decoration: none; border-radius: 4px; margin-bottom: 20px; }
+        .back-link:hover { background: #5a6268; }
+        .section { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { background: #9c27b0; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #dee2e6; }
+        tr:hover { background: #f8f9fa; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        textarea { height: 80px; resize: vertical; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .btn-delete { background: #dc3545; }
+        .btn-delete:hover { background: #c82333; }
+        .search-form { display: flex; gap: 10px; margin-bottom: 20px; }
+        .empty { text-align: center; padding: 40px; color: #6c757d; }
+        .actions { display: flex; gap: 5px; }
+        .rating { color: #ffc107; font-weight: bold; }
+        .comment { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .stars { color: #ffc107; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>⭐ Отзывы гостей</h1>
+</div>
+
+<a th:href="@{/}" class="back-link">← На главную</a>
+
+<!-- Форма поиска -->
+<div class="section">
+    <h2>🔍 Поиск отзывов</h2>
+    <form th:action="@{/reviews/search}" method="get" class="search-form">
+        <input type="number" name="guestId" placeholder="ID гостя" required min="1">
+        <button type="submit">Найти отзывы</button>
+    </form>
+</div>
+
+<!-- Форма добавления отзыва -->
+<div class="section">
+    <h2>➕ Добавить отзыв</h2>
+    <form th:action="@{/reviews/add}" method="post">
+        <div class="form-group">
+            <label>ID гостя:</label>
+            <input type="number" name="guestId" required min="1">
+        </div>
+        <div class="form-group">
+            <label>Рейтинг:</label>
+            <select name="rating" required>
+                <option value="5">⭐⭐⭐⭐⭐ (5) - Отлично</option>
+                <option value="4">⭐⭐⭐⭐ (4) - Хорошо</option>
+                <option value="3">⭐⭐⭐ (3) - Удовлетворительно</option>
+                <option value="2">⭐⭐ (2) - Плохо</option>
+                <option value="1">⭐ (1) - Ужасно</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Комментарий:</label>
+            <textarea name="comment" placeholder="Оставьте ваш отзыв..." required></textarea>
+        </div>
+        <button type="submit">📝 Добавить отзыв</button>
+    </form>
+</div>
+
+<!-- Список отзывов -->
+<div class="section">
+    <h2>📋 Список отзывов</h2>
+    <div th:if="${not #lists.isEmpty(reviews)}">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Гость ID</th>
+                <th>Рейтинг</th>
+                <th>Комментарий</th>
+                <th>Дата</th>
+                <th>Детали</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${reviews}">
+                <td th:text="${r.reviewId}">1</td>
+                <td th:text="${r.guestId}">100</td>
+                <td class="rating">
+                            <span th:switch="${r.rating}">
+                                <span th:case="5" class="stars">⭐⭐⭐⭐⭐</span>
+                                <span th:case="4" class="stars">⭐⭐⭐⭐</span>
+                                <span th:case="3" class="stars">⭐⭐⭐</span>
+                                <span th:case="2" class="stars">⭐⭐</span>
+                                <span th:case="1" class="stars">⭐</span>
+                                <span th:case="*" th:text="${r.rating} + '⭐'"></span>
+                            </span>
+                </td>
+                <td class="comment" th:text="${r.comment}">Отличный отель!</td>
+                <td th:text="${#temporals.format(r.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2024 14:30</td>
+                <td>
+                    <form th:action="@{/reviews/findById}" method="get">
+                        <input type="hidden" name="id" th:value="${r.reviewId}">
+                        <button type="submit" style="background: #17a2b8; color: white; padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer;">
+                            👁️ Детали
+                        </button>
+                    </form>
+                </td>
+                <td>
+                    <form th:action="@{/reviews/delete}" method="post">
+                        <input type="hidden" name="reviewId" th:value="${r.reviewId}">
+                        <button type="submit" class="btn-delete">🗑️ Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="empty" th:if="${#lists.isEmpty(reviews)}">
+        <p>Список отзывов пуст</p>
+    </div>
+</div>
+</body>
+</html>

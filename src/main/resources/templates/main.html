@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная - Отель "Лагуна"</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        .header h1 {
+            color: #4a6fa5;
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .header p {
+            color: #6c757d;
+            font-size: 1.2em;
+            margin: 0;
+        }
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 1);
+        }
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .card h3 {
+            color: #4a6fa5;
+            margin: 0 0 10px 0;
+            font-size: 1.4em;
+        }
+        .card p {
+            color: #6c757d;
+            margin: 0;
+            line-height: 1.5;
+        }
+        .stats {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+        .stats h2 {
+            color: #4a6fa5;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            border-left: 4px solid #4a6fa5;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4a6fa5;
+            display: block;
+        }
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+        .footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            font-size: 0.9em;
+        }
+        .welcome-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        .welcome-section h2 {
+            color: #4a6fa5;
+            margin-bottom: 15px;
+        }
+        .welcome-section p {
+            color: #6c757d;
+            font-size: 1.1em;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        /* Цветовые акценты для карточек */
+        .card:nth-child(1) { border-top: 4px solid #4a6fa5; }
+        .card:nth-child(2) { border-top: 4px solid #28a745; }
+        .card:nth-child(3) { border-top: 4px solid #dc3545; }
+        .card:nth-child(4) { border-top: 4px solid #ffc107; }
+        .card:nth-child(5) { border-top: 4px solid #17a2b8; }
+        .card:nth-child(6) { border-top: 4px solid #6f42c1; }
+        .card:nth-child(7) { border-top: 4px solid #fd7e14; }
+        .card:nth-child(8) { border-top: 4px solid #20c997; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Заголовок -->
+    <div class="header">
+        <h1>🏨 Отель "Лагуна"</h1>
+        <p>Система управления отелем</p>
+    </div>
+
+    <!-- Приветственная секция -->
+    <div class="welcome-section">
+        <h2>Добро пожаловать в панель управления!</h2>
+        <p>Используйте интуитивно понятную панель для управления всеми аспектами работы отеля.
+            Отслеживайте бронирования, управляйте номерами, работайте с гостями и персоналом —
+            все в одном месте для эффективного управления вашим отелем.</p>
+    </div>
+
+    <!-- Основные модули -->
+    <div class="dashboard">
+        <a th:href="@{/room_types}" class="card">
+            <span class="card-icon">🛏️</span>
+            <h3>Типы номеров</h3>
+            <p>Управление категориями и типами номеров отеля</p>
+        </a>
+
+        <a th:href="@{/rooms}" class="card">
+            <span class="card-icon">🏠</span>
+            <h3>Номера</h3>
+            <p>Управление номерами, этажами и доступностью</p>
+        </a>
+
+        <a th:href="@{/guests}" class="card">
+            <span class="card-icon">👥</span>
+            <h3>Гости</h3>
+            <p>База данных гостей и управление профилями</p>
+        </a>
+
+        <a th:href="@{/reservations}" class="card">
+            <span class="card-icon">📅</span>
+            <h3>Бронирования</h3>
+            <p>Бронирование номеров и управление заездами</p>
+        </a>
+
+        <a th:href="@{/payments}" class="card">
+            <span class="card-icon">💳</span>
+            <h3>Платежи</h3>
+            <p>Финансовые операции и история платежей</p>
+        </a>
+
+        <a th:href="@{/staff}" class="card">
+            <span class="card-icon">👨‍💼</span>
+            <h3>Персонал</h3>
+            <p>Управление сотрудниками и расписаниями</p>
+        </a>
+
+        <a th:href="@{/services}" class="card">
+            <span class="card-icon">🛎️</span>
+            <h3>Услуги</h3>
+            <p>Дополнительные услуги и сервисы отеля</p>
+        </a>
+
+        <a th:href="@{/reviews}" class="card">
+            <span class="card-icon">⭐</span>
+            <h3>Отзывы</h3>
+            <p>Отзывы гостей и управление репутацией</p>
+        </a>
+    </div>
+
+    <!-- Статистика -->
+    <div class="stats">
+        <h2>📊 Краткая статистика</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-number">24</span>
+                <span class="stat-label">Свободных номеров</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">12</span>
+                <span class="stat-label">Текущих бронирований</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">8</span>
+                <span class="stat-label">Новых гостей сегодня</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">95%</span>
+                <span class="stat-label">Заполняемость</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Подвал -->
+<div class="footer">
+    <small>© 2025 Отель "Лагуна". Все права защищены.</small>
+</div>
+</body>
+</html>
